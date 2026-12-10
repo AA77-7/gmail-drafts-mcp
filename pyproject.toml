@@ -1,0 +1,43 @@
+[project]
+name = "gmail-drafts-mcp"
+version = "0.1.0"
+description = "An MCP server that lets an AI assistant read one Gmail label and save reply drafts. It never sends."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "mcp>=2.3,<3",
+    "google-api-python-client>=2.200",
+    "google-auth>=2.60",
+    "google-auth-oauthlib>=1.5",
+    "google-auth-httplib2>=0.2",
+    "httplib2>=0.22",
+    "oauthlib>=3.2",  # imported directly for its error classes (auth.py)
+    "typing-extensions>=4.12",
+]
+
+[project.scripts]
+gmail-drafts-mcp = "gmail_drafts_mcp.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "anyio>=4", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gmail_drafts_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
